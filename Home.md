@@ -11,7 +11,7 @@ This part in [https://code.google.com/p/rssoft/downloads/detail?name=rs_part1_cl
 ##Reed-Solomon codes part 2: soft decision decoding
 This part in [https://code.google.com/p/rssoft/downloads/detail?name=rs_part2_soft_decoding.en.pdf English] and [https://code.google.com/p/rssoft/downloads/detail?name=rs_part2_soft_decoding.fr.pdf French] versions aims at explaining how the soft decision based decoding of Reed-Solomon codes works based on various sources and compiled into a synthetic, simplified and hopefully useful document. This is the base of the software implementation hosted here.
 ##Library Doxygen Documentation
-Library documentation is accessible [http://f4exb.free.fr/rssoft/library/doc/html/index.html here]
+Library documentation is accessible [here](http://f4exb.free.fr/rssoft/library/doc/html/index.html here)
 
 #Development status
 I haven't started the "official" releasing of the library and therefore it is at version 0.0.0 according to libtool scheme which means draft status. Although it has the full functionnality I am waiting to exercise it in a project closer to the real life of weak signal processing (see "wsgc" project in Google Code).
@@ -37,7 +37,7 @@ The "librssoft' sub-directory comprises:
 All pass unit testing (gives same results as Sage prototypes).
 To see a complete example of usage you may look at the [https://code.google.com/p/rssoft/source/browse/library/src/Decode_UnitTest.cpp decoding unit test]
 
-Doxygen documentation has been posted [here](http://f4exb.free.fr/rssoft/library/doc/html/index.html here)
+Doxygen documentation has been posted [here](http://f4exb.free.fr/rssoft/library/doc/html/index.html)
 
 ###Convolutional codes library
 The "libccsoft" sub-directory contains an encoder and various flavours of decoders. They are templated classes capable of supporting various integer types for internal registers and input/output symbols. It supports multiple input lines (k>1) or input symbol size and output lines (n) or output symbol size of course as long as k<n. The constraint length is also parametrizable through the internal register lengths.
