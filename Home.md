@@ -1,33 +1,33 @@
 <wiki:toc/>
 
-=Introduction=
+#Introduction
 List decoding and soft decision based algorithms for the Reed-Solomon codes were introduced by the works of Madhu Sudan, Venkatesan Guruswami, Ralf Koetter and Alexander Vardy.
 
 There were a few academic papers introducing their work in more details and more noticeably the [http://sist.sysu.edu.cn/~chenli/Thesis%20(Li%20Chen).pdf thesis] of Li Chen who proposed an optimisation to the Guruswami-Sudan interpolation algorithm.
 
-=Documentation=
-==Reed-Solomon codes part 1: introduction, classical and generic decoding==
+#Documentation
+##Reed-Solomon codes part 1: introduction, classical and generic decoding
 This part in [https://code.google.com/p/rssoft/downloads/detail?name=rs_part1_classical_decoding.en.pdf English] and [https://code.google.com/p/rssoft/downloads/detail?name=rs_part1_classical_decoding.fr.pdf French] versions introduces the basic mathematical notions in use with Reed-Solomon codes. It then explains the coding and a classical method of decoding based on syndrome calculation. Eventually a less classical generic decoding is presented that can be used with both systematic and non-systematic Reed-Solomon codes.
-==Reed-Solomon codes part 2: soft decision decoding==
+##Reed-Solomon codes part 2: soft decision decoding
 This part in [https://code.google.com/p/rssoft/downloads/detail?name=rs_part2_soft_decoding.en.pdf English] and [https://code.google.com/p/rssoft/downloads/detail?name=rs_part2_soft_decoding.fr.pdf French] versions aims at explaining how the soft decision based decoding of Reed-Solomon codes works based on various sources and compiled into a synthetic, simplified and hopefully useful document. This is the base of the software implementation hosted here.
-==Library Doxygen Documentation==
+##Library Doxygen Documentation
 Library documentation is accessible [http://f4exb.free.fr/rssoft/library/doc/html/index.html here]
 
-=Development status=
+#Development status
 I haven't started the "official" releasing of the library and therefore it is at version 0.0.0 according to libtool scheme which means draft status. Although it has the full functionnality I am waiting to exercise it in a project closer to the real life of weak signal processing (see "wsgc" project in Google Code).
 
 At the moment it is exclusively targeted to Linux systems. Feel free to contact me if you want to collaborate for making it available to other environments such as MS-Windows. This is plain C++ code and the library code itself does not adhere to any other library except the standard library (STL) so that shouldn't be too much of a problem.
 
 *New!* A library for convolutional codes soft-decision decoding is being implemented as complementary to the original Reed-Solomon one. Often both types are necessary and it could be nice to have both in one place but in different libraries. Check the "libccsoft" directory in the source tree.
 
-=Source contents=
-== Sage scripts ==
+#Source contents
+##Sage scripts
 A few Sage scripts demonstrate the essential steps of soft-decoding Reed-Solomon codes and serve as reference for unit testing the C++ library:
   * Guruswami-Sudan modified by Koetter-Vardy interpolation algorithm with Li Chen's optimization
   * Roth-Ruckenstein factorization algorithm with my own optimization in the pure computational domain
 
-== Libraries ==
-=== Reed-Solomon library ===
+##Libraries
+###Reed-Solomon library
 The "librssoft' sub-directory comprises:
   * A complete Galois Field layer for our purpose. As I am not quite satisfied with the code style and/or the functionality of existing libraries, I have written my own inspired by several sources. It includes support for bivariate polynomials as required by the various algorithms.
   * Reliability matrix and Multiplicity matrix construction
@@ -39,7 +39,7 @@ To see a complete example of usage you may look at the [https://code.google.com/
 
 Doxygen documentation has been posted [http://f4exb.free.fr/rssoft/library/doc/html/index.html here]
 
-=== Convolutional codes library ===
+###Convolutional codes library
 The "libccsoft" sub-directory contains an encoder and various flavours of decoders. They are templated classes capable of supporting various integer types for internal registers and input/output symbols. It supports multiple input lines (k>1) or input symbol size and output lines (n) or output symbol size of course as long as k<n. The constraint length is also parametrizable through the internal register lengths.
 
 Decoding has two flavours able to handle long constraints. Therefore there is no Viterbi implementation.
@@ -48,27 +48,27 @@ Decoding has two flavours able to handle long constraints. Therefore there is no
 
 Doxygen documentation has been posted [http://f4exb.free.fr/ccsoft/library/doc/html/index.html here]
 
-== Test programs ==
-=== Reed-Solomon ===
+##Test programs
+###Reed-Solomon
   * Full test program: "FullTest" executable gets installed in the bin sub-directory. For details see [https://code.google.com/p/rssoft/wiki/FullTest_program wiki page here]
   * Unit test using the Sage scripts example. see [https://code.google.com/p/rssoft/source/browse/library/src/Decode_UnitTest.cpp here]
 
-=== Convolutional ===
+###Convolutional
   * Encoder unit test: Encoder_test
   * Decoder unit test: Decoder_test
   * Full test: [https://code.google.com/p/rssoft/wiki/FullTest_ccsoft documentation here]
   * Convolutional codes tables:
     * [http://ipnpr.jpl.nasa.gov/progress_report/42-80/80K.PDF http://ipnpr.jpl.nasa.gov/progress_report/42-80/80K.PDF]
 
-== Running the Reed-Solomon full test program ==
+##Running the Reed-Solomon full test program
 
 The solution appears to run globally as expected however there are a few disturbing facts. Read [https://code.google.com/p/rssoft/wiki/AFewObservations this article in the wiki]
 
-== Limitations of the Reed-Solomon decoder ==
+##Limitations of the Reed-Solomon decoder
 
 The current code can only work with generalized Reed-Solomon codes (GRS) not systematic codes. 
 
-= Comparison with Koetter and Vardy's KV (a.k.a. KVASD) algorithm =
+#Comparison with Koetter and Vardy's KV (a.k.a. KVASD) algorithm
 
 See the test done with WSGC simulator in WSGC wiki [https://code.google.com/p/wsgc/wiki/RSSoft_vs_KV here]
 Results show that performance is worse by about 0.5 dB.
