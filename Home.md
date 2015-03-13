@@ -3,7 +3,7 @@
 #Introduction
 List decoding and soft decision based algorithms for the Reed-Solomon codes were introduced by the works of Madhu Sudan, Venkatesan Guruswami, Ralf Koetter and Alexander Vardy.
 
-There were a few academic papers introducing their work in more details and more noticeably the [http://sist.sysu.edu.cn/~chenli/Thesis%20(Li%20Chen).pdf thesis] of Li Chen who proposed an optimisation to the Guruswami-Sudan interpolation algorithm.
+There were a few academic papers introducing their work in more details and more noticeably the [thesis](http://sist.sysu.edu.cn/~chenli/Thesis%20(Li%20Chen).pdf) of Li Chen who proposed an optimisation to the Guruswami-Sudan interpolation algorithm.
 
 #Documentation
 ##Reed-Solomon codes part 1: introduction, classical and generic decoding
@@ -37,7 +37,7 @@ The "librssoft' sub-directory comprises:
 All pass unit testing (gives same results as Sage prototypes).
 To see a complete example of usage you may look at the [https://code.google.com/p/rssoft/source/browse/library/src/Decode_UnitTest.cpp decoding unit test]
 
-Doxygen documentation has been posted [http://f4exb.free.fr/rssoft/library/doc/html/index.html here]
+Doxygen documentation has been posted [here](http://f4exb.free.fr/rssoft/library/doc/html/index.html here)
 
 ###Convolutional codes library
 The "libccsoft" sub-directory contains an encoder and various flavours of decoders. They are templated classes capable of supporting various integer types for internal registers and input/output symbols. It supports multiple input lines (k>1) or input symbol size and output lines (n) or output symbol size of course as long as k<n. The constraint length is also parametrizable through the internal register lengths.
@@ -46,7 +46,7 @@ Decoding has two flavours able to handle long constraints. Therefore there is no
   * Stack decoding: based on the stack algorithm. It is mainly memory constrained as the stack and code tree size grows exponentially large as we approach the limit SNR for successful decoding.
   * Fano decoding: based on the Fano algorithm. It is mainly processor constrained. There is a minimal footprint as only the current path is kept in memory at the expense of more processing with constant edge and nodes construction and destruction. Nodes and edges can be optionnally kept in memory by specifying a maximum number of cached nodes. When the limit is reached and new nodes and edges need to be allocated memory is purged of all nodes and edges except those on the current path and the immediate successors of all nodes in the path. 
 
-Doxygen documentation has been posted [http://f4exb.free.fr/ccsoft/library/doc/html/index.html here]
+Doxygen documentation has been posted [here](http://f4exb.free.fr/ccsoft/library/doc/html/index.html here)
 
 ##Test programs
 ###Reed-Solomon
@@ -58,7 +58,7 @@ Doxygen documentation has been posted [http://f4exb.free.fr/ccsoft/library/doc/h
   * Decoder unit test: Decoder_test
   * Full test: [https://code.google.com/p/rssoft/wiki/FullTest_ccsoft documentation here]
   * Convolutional codes tables:
-    * [http://ipnpr.jpl.nasa.gov/progress_report/42-80/80K.PDF http://ipnpr.jpl.nasa.gov/progress_report/42-80/80K.PDF]
+    * [http://ipnpr.jpl.nasa.gov/progress_report/42-80/80K.PDF](http://ipnpr.jpl.nasa.gov/progress_report/42-80/80K.PDF)
 
 ##Running the Reed-Solomon full test program
 
